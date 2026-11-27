@@ -35,6 +35,8 @@ const (
 	PerformanceEvaluationService_GetPeriod_FullMethodName                 = "/motivation.v1.PerformanceEvaluationService/GetPeriod"
 	PerformanceEvaluationService_ListPeriods_FullMethodName               = "/motivation.v1.PerformanceEvaluationService/ListPeriods"
 	PerformanceEvaluationService_IncludeUser_FullMethodName               = "/motivation.v1.PerformanceEvaluationService/IncludeUser"
+	PerformanceEvaluationService_GetBonusEnrollment_FullMethodName        = "/motivation.v1.PerformanceEvaluationService/GetBonusEnrollment"
+	PerformanceEvaluationService_SetBonusEnrollment_FullMethodName        = "/motivation.v1.PerformanceEvaluationService/SetBonusEnrollment"
 	PerformanceEvaluationService_SetCriterionScore_FullMethodName         = "/motivation.v1.PerformanceEvaluationService/SetCriterionScore"
 	PerformanceEvaluationService_SetAdjustment_FullMethodName             = "/motivation.v1.PerformanceEvaluationService/SetAdjustment"
 	PerformanceEvaluationService_SavePerformanceSheet_FullMethodName      = "/motivation.v1.PerformanceEvaluationService/SavePerformanceSheet"
@@ -100,6 +102,9 @@ type PerformanceEvaluationServiceClient interface {
 	GetPeriod(ctx context.Context, in *GetPeriodRequest, opts ...grpc.CallOption) (*GetPeriodResponse, error)
 	ListPeriods(ctx context.Context, in *ListPeriodsRequest, opts ...grpc.CallOption) (*ListPeriodsResponse, error)
 	IncludeUser(ctx context.Context, in *IncludeUserRequest, opts ...grpc.CallOption) (*IncludeUserResponse, error)
+	// Bonus enrollment is managed by an administrator per external UserID.
+	GetBonusEnrollment(ctx context.Context, in *GetBonusEnrollmentRequest, opts ...grpc.CallOption) (*GetBonusEnrollmentResponse, error)
+	SetBonusEnrollment(ctx context.Context, in *SetBonusEnrollmentRequest, opts ...grpc.CallOption) (*SetBonusEnrollmentResponse, error)
 	SetCriterionScore(ctx context.Context, in *SetCriterionScoreRequest, opts ...grpc.CallOption) (*SetCriterionScoreResponse, error)
 	SetAdjustment(ctx context.Context, in *SetAdjustmentRequest, opts ...grpc.CallOption) (*SetAdjustmentResponse, error)
 	// SavePerformanceSheet applies supplied score changes and an optional
@@ -304,6 +309,26 @@ func (c *performanceEvaluationServiceClient) IncludeUser(ctx context.Context, in
 	return out, nil
 }
 
+func (c *performanceEvaluationServiceClient) GetBonusEnrollment(ctx context.Context, in *GetBonusEnrollmentRequest, opts ...grpc.CallOption) (*GetBonusEnrollmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetBonusEnrollmentResponse)
+	err := c.cc.Invoke(ctx, PerformanceEvaluationService_GetBonusEnrollment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *performanceEvaluationServiceClient) SetBonusEnrollment(ctx context.Context, in *SetBonusEnrollmentRequest, opts ...grpc.CallOption) (*SetBonusEnrollmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetBonusEnrollmentResponse)
+	err := c.cc.Invoke(ctx, PerformanceEvaluationService_SetBonusEnrollment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *performanceEvaluationServiceClient) SetCriterionScore(ctx context.Context, in *SetCriterionScoreRequest, opts ...grpc.CallOption) (*SetCriterionScoreResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SetCriterionScoreResponse)
@@ -493,6 +518,9 @@ type PerformanceEvaluationServiceServer interface {
 	GetPeriod(context.Context, *GetPeriodRequest) (*GetPeriodResponse, error)
 	ListPeriods(context.Context, *ListPeriodsRequest) (*ListPeriodsResponse, error)
 	IncludeUser(context.Context, *IncludeUserRequest) (*IncludeUserResponse, error)
+	// Bonus enrollment is managed by an administrator per external UserID.
+	GetBonusEnrollment(context.Context, *GetBonusEnrollmentRequest) (*GetBonusEnrollmentResponse, error)
+	SetBonusEnrollment(context.Context, *SetBonusEnrollmentRequest) (*SetBonusEnrollmentResponse, error)
 	SetCriterionScore(context.Context, *SetCriterionScoreRequest) (*SetCriterionScoreResponse, error)
 	SetAdjustment(context.Context, *SetAdjustmentRequest) (*SetAdjustmentResponse, error)
 	// SavePerformanceSheet applies supplied score changes and an optional
@@ -584,6 +612,12 @@ func (UnimplementedPerformanceEvaluationServiceServer) ListPeriods(context.Conte
 }
 func (UnimplementedPerformanceEvaluationServiceServer) IncludeUser(context.Context, *IncludeUserRequest) (*IncludeUserResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method IncludeUser not implemented")
+}
+func (UnimplementedPerformanceEvaluationServiceServer) GetBonusEnrollment(context.Context, *GetBonusEnrollmentRequest) (*GetBonusEnrollmentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetBonusEnrollment not implemented")
+}
+func (UnimplementedPerformanceEvaluationServiceServer) SetBonusEnrollment(context.Context, *SetBonusEnrollmentRequest) (*SetBonusEnrollmentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetBonusEnrollment not implemented")
 }
 func (UnimplementedPerformanceEvaluationServiceServer) SetCriterionScore(context.Context, *SetCriterionScoreRequest) (*SetCriterionScoreResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetCriterionScore not implemented")
@@ -928,6 +962,42 @@ func _PerformanceEvaluationService_IncludeUser_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PerformanceEvaluationService_GetBonusEnrollment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetBonusEnrollmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PerformanceEvaluationServiceServer).GetBonusEnrollment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PerformanceEvaluationService_GetBonusEnrollment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PerformanceEvaluationServiceServer).GetBonusEnrollment(ctx, req.(*GetBonusEnrollmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PerformanceEvaluationService_SetBonusEnrollment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetBonusEnrollmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PerformanceEvaluationServiceServer).SetBonusEnrollment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PerformanceEvaluationService_SetBonusEnrollment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PerformanceEvaluationServiceServer).SetBonusEnrollment(ctx, req.(*SetBonusEnrollmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _PerformanceEvaluationService_SetCriterionScore_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SetCriterionScoreRequest)
 	if err := dec(in); err != nil {
@@ -1175,6 +1245,14 @@ var PerformanceEvaluationService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "IncludeUser",
 			Handler:    _PerformanceEvaluationService_IncludeUser_Handler,
+		},
+		{
+			MethodName: "GetBonusEnrollment",
+			Handler:    _PerformanceEvaluationService_GetBonusEnrollment_Handler,
+		},
+		{
+			MethodName: "SetBonusEnrollment",
+			Handler:    _PerformanceEvaluationService_SetBonusEnrollment_Handler,
 		},
 		{
 			MethodName: "SetCriterionScore",

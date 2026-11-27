@@ -126,6 +126,18 @@ func TestPerformanceEvaluationServiceDescriptor(t *testing.T) {
 			false,
 		},
 		{
+			"GetBonusEnrollment",
+			"motivation.v1.GetBonusEnrollmentRequest",
+			"motivation.v1.GetBonusEnrollmentResponse",
+			false,
+		},
+		{
+			"SetBonusEnrollment",
+			"motivation.v1.SetBonusEnrollmentRequest",
+			"motivation.v1.SetBonusEnrollmentResponse",
+			false,
+		},
+		{
 			"SetCriterionScore",
 			"motivation.v1.SetCriterionScoreRequest",
 			"motivation.v1.SetCriterionScoreResponse",

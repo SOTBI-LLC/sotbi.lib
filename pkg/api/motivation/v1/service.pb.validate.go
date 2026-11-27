@@ -9069,6 +9069,691 @@ var _ interface {
 	ErrorName() string
 } = IncludeUserResponseValidationError{}
 
+// Validate checks the field values on BonusEnrollment with the rules defined
+// in the proto definition for this message. If any rules are violated, the
+// first error encountered is returned, or nil if there are no violations.
+func (m *BonusEnrollment) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on BonusEnrollment with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// BonusEnrollmentMultiError, or nil if none found.
+func (m *BonusEnrollment) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *BonusEnrollment) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	if m.GetUserId() <= 0 {
+		err := BonusEnrollmentValidationError{
+			field:  "UserId",
+			reason: "value must be greater than 0",
+		}
+		if !all {
+			return err
+		}
+		errors = append(errors, err)
+	}
+
+	// no validation rules for Enabled
+
+	if len(errors) > 0 {
+		return BonusEnrollmentMultiError(errors)
+	}
+
+	return nil
+}
+
+// BonusEnrollmentMultiError is an error wrapping multiple validation errors
+// returned by BonusEnrollment.ValidateAll() if the designated constraints
+// aren't met.
+type BonusEnrollmentMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m BonusEnrollmentMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m BonusEnrollmentMultiError) AllErrors() []error { return m }
+
+// BonusEnrollmentValidationError is the validation error returned by
+// BonusEnrollment.Validate if the designated constraints aren't met.
+type BonusEnrollmentValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e BonusEnrollmentValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e BonusEnrollmentValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e BonusEnrollmentValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e BonusEnrollmentValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e BonusEnrollmentValidationError) ErrorName() string { return "BonusEnrollmentValidationError" }
+
+// Error satisfies the builtin error interface
+func (e BonusEnrollmentValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sBonusEnrollment.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = BonusEnrollmentValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = BonusEnrollmentValidationError{}
+
+// Validate checks the field values on GetBonusEnrollmentRequest with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *GetBonusEnrollmentRequest) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on GetBonusEnrollmentRequest with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// GetBonusEnrollmentRequestMultiError, or nil if none found.
+func (m *GetBonusEnrollmentRequest) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *GetBonusEnrollmentRequest) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	if m.GetUserId() <= 0 {
+		err := GetBonusEnrollmentRequestValidationError{
+			field:  "UserId",
+			reason: "value must be greater than 0",
+		}
+		if !all {
+			return err
+		}
+		errors = append(errors, err)
+	}
+
+	if len(errors) > 0 {
+		return GetBonusEnrollmentRequestMultiError(errors)
+	}
+
+	return nil
+}
+
+// GetBonusEnrollmentRequestMultiError is an error wrapping multiple validation
+// errors returned by GetBonusEnrollmentRequest.ValidateAll() if the
+// designated constraints aren't met.
+type GetBonusEnrollmentRequestMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m GetBonusEnrollmentRequestMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m GetBonusEnrollmentRequestMultiError) AllErrors() []error { return m }
+
+// GetBonusEnrollmentRequestValidationError is the validation error returned by
+// GetBonusEnrollmentRequest.Validate if the designated constraints aren't met.
+type GetBonusEnrollmentRequestValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e GetBonusEnrollmentRequestValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e GetBonusEnrollmentRequestValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e GetBonusEnrollmentRequestValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e GetBonusEnrollmentRequestValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e GetBonusEnrollmentRequestValidationError) ErrorName() string {
+	return "GetBonusEnrollmentRequestValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e GetBonusEnrollmentRequestValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sGetBonusEnrollmentRequest.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = GetBonusEnrollmentRequestValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = GetBonusEnrollmentRequestValidationError{}
+
+// Validate checks the field values on GetBonusEnrollmentResponse with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *GetBonusEnrollmentResponse) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on GetBonusEnrollmentResponse with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// GetBonusEnrollmentResponseMultiError, or nil if none found.
+func (m *GetBonusEnrollmentResponse) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *GetBonusEnrollmentResponse) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	if m.GetEnrollment() == nil {
+		err := GetBonusEnrollmentResponseValidationError{
+			field:  "Enrollment",
+			reason: "value is required",
+		}
+		if !all {
+			return err
+		}
+		errors = append(errors, err)
+	}
+
+	if all {
+		switch v := interface{}(m.GetEnrollment()).(type) {
+		case interface{ ValidateAll() error }:
+			if err := v.ValidateAll(); err != nil {
+				errors = append(errors, GetBonusEnrollmentResponseValidationError{
+					field:  "Enrollment",
+					reason: "embedded message failed validation",
+					cause:  err,
+				})
+			}
+		case interface{ Validate() error }:
+			if err := v.Validate(); err != nil {
+				errors = append(errors, GetBonusEnrollmentResponseValidationError{
+					field:  "Enrollment",
+					reason: "embedded message failed validation",
+					cause:  err,
+				})
+			}
+		}
+	} else if v, ok := interface{}(m.GetEnrollment()).(interface{ Validate() error }); ok {
+		if err := v.Validate(); err != nil {
+			return GetBonusEnrollmentResponseValidationError{
+				field:  "Enrollment",
+				reason: "embedded message failed validation",
+				cause:  err,
+			}
+		}
+	}
+
+	if len(errors) > 0 {
+		return GetBonusEnrollmentResponseMultiError(errors)
+	}
+
+	return nil
+}
+
+// GetBonusEnrollmentResponseMultiError is an error wrapping multiple
+// validation errors returned by GetBonusEnrollmentResponse.ValidateAll() if
+// the designated constraints aren't met.
+type GetBonusEnrollmentResponseMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m GetBonusEnrollmentResponseMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m GetBonusEnrollmentResponseMultiError) AllErrors() []error { return m }
+
+// GetBonusEnrollmentResponseValidationError is the validation error returned
+// by GetBonusEnrollmentResponse.Validate if the designated constraints aren't met.
+type GetBonusEnrollmentResponseValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e GetBonusEnrollmentResponseValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e GetBonusEnrollmentResponseValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e GetBonusEnrollmentResponseValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e GetBonusEnrollmentResponseValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e GetBonusEnrollmentResponseValidationError) ErrorName() string {
+	return "GetBonusEnrollmentResponseValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e GetBonusEnrollmentResponseValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sGetBonusEnrollmentResponse.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = GetBonusEnrollmentResponseValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = GetBonusEnrollmentResponseValidationError{}
+
+// Validate checks the field values on SetBonusEnrollmentRequest with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *SetBonusEnrollmentRequest) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on SetBonusEnrollmentRequest with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// SetBonusEnrollmentRequestMultiError, or nil if none found.
+func (m *SetBonusEnrollmentRequest) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *SetBonusEnrollmentRequest) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	if err := m._validateUuid(m.GetIdempotencyKey()); err != nil {
+		err = SetBonusEnrollmentRequestValidationError{
+			field:  "IdempotencyKey",
+			reason: "value must be a valid UUID",
+			cause:  err,
+		}
+		if !all {
+			return err
+		}
+		errors = append(errors, err)
+	}
+
+	if !_SetBonusEnrollmentRequest_IdempotencyKey_Pattern.MatchString(m.GetIdempotencyKey()) {
+		err := SetBonusEnrollmentRequestValidationError{
+			field:  "IdempotencyKey",
+			reason: "value does not match regex pattern \"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$\"",
+		}
+		if !all {
+			return err
+		}
+		errors = append(errors, err)
+	}
+
+	if m.GetUserId() <= 0 {
+		err := SetBonusEnrollmentRequestValidationError{
+			field:  "UserId",
+			reason: "value must be greater than 0",
+		}
+		if !all {
+			return err
+		}
+		errors = append(errors, err)
+	}
+
+	oneofEnrollmentPresent := false
+	switch v := m.Enrollment.(type) {
+	case *SetBonusEnrollmentRequest_Enabled:
+		if v == nil {
+			err := SetBonusEnrollmentRequestValidationError{
+				field:  "Enrollment",
+				reason: "oneof value cannot be a typed-nil",
+			}
+			if !all {
+				return err
+			}
+			errors = append(errors, err)
+		}
+		oneofEnrollmentPresent = true
+		// no validation rules for Enabled
+	default:
+		_ = v // ensures v is used
+	}
+	if !oneofEnrollmentPresent {
+		err := SetBonusEnrollmentRequestValidationError{
+			field:  "Enrollment",
+			reason: "value is required",
+		}
+		if !all {
+			return err
+		}
+		errors = append(errors, err)
+	}
+
+	if len(errors) > 0 {
+		return SetBonusEnrollmentRequestMultiError(errors)
+	}
+
+	return nil
+}
+
+func (m *SetBonusEnrollmentRequest) _validateUuid(uuid string) error {
+	if matched := _service_uuidPattern.MatchString(uuid); !matched {
+		return errors.New("invalid uuid format")
+	}
+
+	return nil
+}
+
+// SetBonusEnrollmentRequestMultiError is an error wrapping multiple validation
+// errors returned by SetBonusEnrollmentRequest.ValidateAll() if the
+// designated constraints aren't met.
+type SetBonusEnrollmentRequestMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m SetBonusEnrollmentRequestMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m SetBonusEnrollmentRequestMultiError) AllErrors() []error { return m }
+
+// SetBonusEnrollmentRequestValidationError is the validation error returned by
+// SetBonusEnrollmentRequest.Validate if the designated constraints aren't met.
+type SetBonusEnrollmentRequestValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e SetBonusEnrollmentRequestValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e SetBonusEnrollmentRequestValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e SetBonusEnrollmentRequestValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e SetBonusEnrollmentRequestValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e SetBonusEnrollmentRequestValidationError) ErrorName() string {
+	return "SetBonusEnrollmentRequestValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e SetBonusEnrollmentRequestValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sSetBonusEnrollmentRequest.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = SetBonusEnrollmentRequestValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = SetBonusEnrollmentRequestValidationError{}
+
+var _SetBonusEnrollmentRequest_IdempotencyKey_Pattern = regexp.MustCompile("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+
+// Validate checks the field values on SetBonusEnrollmentResponse with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *SetBonusEnrollmentResponse) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on SetBonusEnrollmentResponse with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// SetBonusEnrollmentResponseMultiError, or nil if none found.
+func (m *SetBonusEnrollmentResponse) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *SetBonusEnrollmentResponse) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	if m.GetEnrollment() == nil {
+		err := SetBonusEnrollmentResponseValidationError{
+			field:  "Enrollment",
+			reason: "value is required",
+		}
+		if !all {
+			return err
+		}
+		errors = append(errors, err)
+	}
+
+	if all {
+		switch v := interface{}(m.GetEnrollment()).(type) {
+		case interface{ ValidateAll() error }:
+			if err := v.ValidateAll(); err != nil {
+				errors = append(errors, SetBonusEnrollmentResponseValidationError{
+					field:  "Enrollment",
+					reason: "embedded message failed validation",
+					cause:  err,
+				})
+			}
+		case interface{ Validate() error }:
+			if err := v.Validate(); err != nil {
+				errors = append(errors, SetBonusEnrollmentResponseValidationError{
+					field:  "Enrollment",
+					reason: "embedded message failed validation",
+					cause:  err,
+				})
+			}
+		}
+	} else if v, ok := interface{}(m.GetEnrollment()).(interface{ Validate() error }); ok {
+		if err := v.Validate(); err != nil {
+			return SetBonusEnrollmentResponseValidationError{
+				field:  "Enrollment",
+				reason: "embedded message failed validation",
+				cause:  err,
+			}
+		}
+	}
+
+	if len(errors) > 0 {
+		return SetBonusEnrollmentResponseMultiError(errors)
+	}
+
+	return nil
+}
+
+// SetBonusEnrollmentResponseMultiError is an error wrapping multiple
+// validation errors returned by SetBonusEnrollmentResponse.ValidateAll() if
+// the designated constraints aren't met.
+type SetBonusEnrollmentResponseMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m SetBonusEnrollmentResponseMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m SetBonusEnrollmentResponseMultiError) AllErrors() []error { return m }
+
+// SetBonusEnrollmentResponseValidationError is the validation error returned
+// by SetBonusEnrollmentResponse.Validate if the designated constraints aren't met.
+type SetBonusEnrollmentResponseValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e SetBonusEnrollmentResponseValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e SetBonusEnrollmentResponseValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e SetBonusEnrollmentResponseValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e SetBonusEnrollmentResponseValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e SetBonusEnrollmentResponseValidationError) ErrorName() string {
+	return "SetBonusEnrollmentResponseValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e SetBonusEnrollmentResponseValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sSetBonusEnrollmentResponse.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = SetBonusEnrollmentResponseValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = SetBonusEnrollmentResponseValidationError{}
+
 // Validate checks the field values on SetCriterionScoreRequest with the rules
 // defined in the proto definition for this message. If any rules are
 // violated, the first error encountered is returned, or nil if there are no violations.

@@ -266,6 +266,34 @@ func TestGeneratedRequestValidation(t *testing.T) {
 	}
 }
 
+func TestSetBonusEnrollmentRequiresExplicitBoolean(t *testing.T) {
+	t.Parallel()
+
+	request := &motivationv1.SetBonusEnrollmentRequest{
+		IdempotencyKey: idempotencyKey,
+		UserId:         9007199254740993,
+	}
+	if err := motivationv1.ValidateMessage(request); err == nil {
+		t.Fatal("missing enabled accepted")
+	}
+
+	request.Enrollment = &motivationv1.SetBonusEnrollmentRequest_Enabled{Enabled: false}
+
+	raw, err := proto.Marshal(request)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	decoded := new(motivationv1.SetBonusEnrollmentRequest)
+	if err = proto.Unmarshal(raw, decoded); err != nil {
+		t.Fatal(err)
+	}
+
+	if err = motivationv1.ValidateMessage(decoded); err != nil || decoded.GetEnabled() {
+		t.Fatalf("expected explicit false after round trip: %v, %v", decoded, err)
+	}
+}
+
 func TestValidateMessageCalendarDate(t *testing.T) {
 	t.Parallel()
 

@@ -71,6 +71,9 @@ service PerformanceEvaluationService {
   rpc ListPeriods(ListPeriodsRequest) returns (ListPeriodsResponse);
 
   rpc IncludeUser(IncludeUserRequest) returns (IncludeUserResponse);
+  // Bonus enrollment is managed by an administrator per external UserID.
+  rpc GetBonusEnrollment(GetBonusEnrollmentRequest) returns (GetBonusEnrollmentResponse);
+  rpc SetBonusEnrollment(SetBonusEnrollmentRequest) returns (SetBonusEnrollmentResponse);
   rpc SetCriterionScore(SetCriterionScoreRequest) returns (SetCriterionScoreResponse);
   rpc SetAdjustment(SetAdjustmentRequest) returns (SetAdjustmentResponse);
 
@@ -579,6 +582,32 @@ message IncludeUserRequest {
 
 message IncludeUserResponse {
   PerformanceSheet performance_sheet = 1 [(validate.rules).message.required = true];
+}
+
+message BonusEnrollment {
+  int64 user_id = 1 [(validate.rules).int64.gt = 0];
+  bool enabled = 2;
+}
+
+message GetBonusEnrollmentRequest {
+  int64 user_id = 1 [(validate.rules).int64.gt = 0];
+}
+
+message GetBonusEnrollmentResponse {
+  BonusEnrollment enrollment = 1 [(validate.rules).message.required = true];
+}
+
+message SetBonusEnrollmentRequest {
+  string idempotency_key = 1 [(validate.rules).string = {uuid: true, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"}];
+  int64 user_id = 2 [(validate.rules).int64.gt = 0];
+  oneof enrollment {
+    option (validate.required) = true;
+    bool enabled = 3;
+  }
+}
+
+message SetBonusEnrollmentResponse {
+  BonusEnrollment enrollment = 1 [(validate.rules).message.required = true];
 }
 
 message SetCriterionScoreRequest {

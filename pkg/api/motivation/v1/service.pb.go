@@ -3425,6 +3425,272 @@ func (x *IncludeUserResponse) GetPerformanceSheet() *PerformanceSheet {
 	return nil
 }
 
+type BonusEnrollment struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Enabled       bool                   `protobuf:"varint,2,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BonusEnrollment) Reset() {
+	*x = BonusEnrollment{}
+	mi := &file_api_motivation_v1_service_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BonusEnrollment) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BonusEnrollment) ProtoMessage() {}
+
+func (x *BonusEnrollment) ProtoReflect() protoreflect.Message {
+	mi := &file_api_motivation_v1_service_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BonusEnrollment.ProtoReflect.Descriptor instead.
+func (*BonusEnrollment) Descriptor() ([]byte, []int) {
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *BonusEnrollment) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *BonusEnrollment) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+type GetBonusEnrollmentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBonusEnrollmentRequest) Reset() {
+	*x = GetBonusEnrollmentRequest{}
+	mi := &file_api_motivation_v1_service_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBonusEnrollmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBonusEnrollmentRequest) ProtoMessage() {}
+
+func (x *GetBonusEnrollmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_motivation_v1_service_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBonusEnrollmentRequest.ProtoReflect.Descriptor instead.
+func (*GetBonusEnrollmentRequest) Descriptor() ([]byte, []int) {
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *GetBonusEnrollmentRequest) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+type GetBonusEnrollmentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Enrollment    *BonusEnrollment       `protobuf:"bytes,1,opt,name=enrollment,proto3" json:"enrollment,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBonusEnrollmentResponse) Reset() {
+	*x = GetBonusEnrollmentResponse{}
+	mi := &file_api_motivation_v1_service_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBonusEnrollmentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBonusEnrollmentResponse) ProtoMessage() {}
+
+func (x *GetBonusEnrollmentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_motivation_v1_service_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBonusEnrollmentResponse.ProtoReflect.Descriptor instead.
+func (*GetBonusEnrollmentResponse) Descriptor() ([]byte, []int) {
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *GetBonusEnrollmentResponse) GetEnrollment() *BonusEnrollment {
+	if x != nil {
+		return x.Enrollment
+	}
+	return nil
+}
+
+type SetBonusEnrollmentRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	IdempotencyKey string                 `protobuf:"bytes,1,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	UserId         int64                  `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	// Types that are valid to be assigned to Enrollment:
+	//
+	//	*SetBonusEnrollmentRequest_Enabled
+	Enrollment    isSetBonusEnrollmentRequest_Enrollment `protobuf_oneof:"enrollment"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetBonusEnrollmentRequest) Reset() {
+	*x = SetBonusEnrollmentRequest{}
+	mi := &file_api_motivation_v1_service_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetBonusEnrollmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetBonusEnrollmentRequest) ProtoMessage() {}
+
+func (x *SetBonusEnrollmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_motivation_v1_service_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetBonusEnrollmentRequest.ProtoReflect.Descriptor instead.
+func (*SetBonusEnrollmentRequest) Descriptor() ([]byte, []int) {
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *SetBonusEnrollmentRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
+func (x *SetBonusEnrollmentRequest) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *SetBonusEnrollmentRequest) GetEnrollment() isSetBonusEnrollmentRequest_Enrollment {
+	if x != nil {
+		return x.Enrollment
+	}
+	return nil
+}
+
+func (x *SetBonusEnrollmentRequest) GetEnabled() bool {
+	if x != nil {
+		if x, ok := x.Enrollment.(*SetBonusEnrollmentRequest_Enabled); ok {
+			return x.Enabled
+		}
+	}
+	return false
+}
+
+type isSetBonusEnrollmentRequest_Enrollment interface {
+	isSetBonusEnrollmentRequest_Enrollment()
+}
+
+type SetBonusEnrollmentRequest_Enabled struct {
+	Enabled bool `protobuf:"varint,3,opt,name=enabled,proto3,oneof"`
+}
+
+func (*SetBonusEnrollmentRequest_Enabled) isSetBonusEnrollmentRequest_Enrollment() {}
+
+type SetBonusEnrollmentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Enrollment    *BonusEnrollment       `protobuf:"bytes,1,opt,name=enrollment,proto3" json:"enrollment,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetBonusEnrollmentResponse) Reset() {
+	*x = SetBonusEnrollmentResponse{}
+	mi := &file_api_motivation_v1_service_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetBonusEnrollmentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetBonusEnrollmentResponse) ProtoMessage() {}
+
+func (x *SetBonusEnrollmentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_motivation_v1_service_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetBonusEnrollmentResponse.ProtoReflect.Descriptor instead.
+func (*SetBonusEnrollmentResponse) Descriptor() ([]byte, []int) {
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *SetBonusEnrollmentResponse) GetEnrollment() *BonusEnrollment {
+	if x != nil {
+		return x.Enrollment
+	}
+	return nil
+}
+
 type SetCriterionScoreRequest struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	IdempotencyKey   string                 `protobuf:"bytes,1,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
@@ -3441,7 +3707,7 @@ type SetCriterionScoreRequest struct {
 
 func (x *SetCriterionScoreRequest) Reset() {
 	*x = SetCriterionScoreRequest{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[51]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3453,7 +3719,7 @@ func (x *SetCriterionScoreRequest) String() string {
 func (*SetCriterionScoreRequest) ProtoMessage() {}
 
 func (x *SetCriterionScoreRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[51]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3466,7 +3732,7 @@ func (x *SetCriterionScoreRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetCriterionScoreRequest.ProtoReflect.Descriptor instead.
 func (*SetCriterionScoreRequest) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{51}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *SetCriterionScoreRequest) GetIdempotencyKey() string {
@@ -3532,7 +3798,7 @@ type SetCriterionScoreResponse struct {
 
 func (x *SetCriterionScoreResponse) Reset() {
 	*x = SetCriterionScoreResponse{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[52]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3544,7 +3810,7 @@ func (x *SetCriterionScoreResponse) String() string {
 func (*SetCriterionScoreResponse) ProtoMessage() {}
 
 func (x *SetCriterionScoreResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[52]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3557,7 +3823,7 @@ func (x *SetCriterionScoreResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetCriterionScoreResponse.ProtoReflect.Descriptor instead.
 func (*SetCriterionScoreResponse) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{52}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *SetCriterionScoreResponse) GetSheetCriterion() *SheetCriterion {
@@ -3582,7 +3848,7 @@ type SetAdjustmentRequest struct {
 
 func (x *SetAdjustmentRequest) Reset() {
 	*x = SetAdjustmentRequest{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[53]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3594,7 +3860,7 @@ func (x *SetAdjustmentRequest) String() string {
 func (*SetAdjustmentRequest) ProtoMessage() {}
 
 func (x *SetAdjustmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[53]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3607,7 +3873,7 @@ func (x *SetAdjustmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAdjustmentRequest.ProtoReflect.Descriptor instead.
 func (*SetAdjustmentRequest) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{53}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *SetAdjustmentRequest) GetIdempotencyKey() string {
@@ -3666,7 +3932,7 @@ type SetAdjustmentResponse struct {
 
 func (x *SetAdjustmentResponse) Reset() {
 	*x = SetAdjustmentResponse{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[54]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3678,7 +3944,7 @@ func (x *SetAdjustmentResponse) String() string {
 func (*SetAdjustmentResponse) ProtoMessage() {}
 
 func (x *SetAdjustmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[54]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3691,7 +3957,7 @@ func (x *SetAdjustmentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAdjustmentResponse.ProtoReflect.Descriptor instead.
 func (*SetAdjustmentResponse) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{54}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *SetAdjustmentResponse) GetAdjustment() *Adjustment {
@@ -3720,7 +3986,7 @@ type SaveSheetScoreChange struct {
 
 func (x *SaveSheetScoreChange) Reset() {
 	*x = SaveSheetScoreChange{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[55]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3732,7 +3998,7 @@ func (x *SaveSheetScoreChange) String() string {
 func (*SaveSheetScoreChange) ProtoMessage() {}
 
 func (x *SaveSheetScoreChange) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[55]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3745,7 +4011,7 @@ func (x *SaveSheetScoreChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveSheetScoreChange.ProtoReflect.Descriptor instead.
 func (*SaveSheetScoreChange) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{55}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *SaveSheetScoreChange) GetSheetCriterionId() string {
@@ -3803,7 +4069,7 @@ type SaveSheetAdjustmentChange struct {
 
 func (x *SaveSheetAdjustmentChange) Reset() {
 	*x = SaveSheetAdjustmentChange{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[56]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3815,7 +4081,7 @@ func (x *SaveSheetAdjustmentChange) String() string {
 func (*SaveSheetAdjustmentChange) ProtoMessage() {}
 
 func (x *SaveSheetAdjustmentChange) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[56]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3828,7 +4094,7 @@ func (x *SaveSheetAdjustmentChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveSheetAdjustmentChange.ProtoReflect.Descriptor instead.
 func (*SaveSheetAdjustmentChange) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{56}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *SaveSheetAdjustmentChange) GetAdjustmentInput() isSaveSheetAdjustmentChange_AdjustmentInput {
@@ -3878,7 +4144,7 @@ type SavePerformanceSheetRequest struct {
 
 func (x *SavePerformanceSheetRequest) Reset() {
 	*x = SavePerformanceSheetRequest{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[57]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3890,7 +4156,7 @@ func (x *SavePerformanceSheetRequest) String() string {
 func (*SavePerformanceSheetRequest) ProtoMessage() {}
 
 func (x *SavePerformanceSheetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[57]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3903,7 +4169,7 @@ func (x *SavePerformanceSheetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavePerformanceSheetRequest.ProtoReflect.Descriptor instead.
 func (*SavePerformanceSheetRequest) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{57}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *SavePerformanceSheetRequest) GetIdempotencyKey() string {
@@ -3943,7 +4209,7 @@ type SavePerformanceSheetResponse struct {
 
 func (x *SavePerformanceSheetResponse) Reset() {
 	*x = SavePerformanceSheetResponse{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[58]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3955,7 +4221,7 @@ func (x *SavePerformanceSheetResponse) String() string {
 func (*SavePerformanceSheetResponse) ProtoMessage() {}
 
 func (x *SavePerformanceSheetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[58]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3968,7 +4234,7 @@ func (x *SavePerformanceSheetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavePerformanceSheetResponse.ProtoReflect.Descriptor instead.
 func (*SavePerformanceSheetResponse) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{58}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *SavePerformanceSheetResponse) GetPerformanceSheet() *PerformanceSheet {
@@ -3987,7 +4253,7 @@ type GetPerformanceSheetRequest struct {
 
 func (x *GetPerformanceSheetRequest) Reset() {
 	*x = GetPerformanceSheetRequest{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[59]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3999,7 +4265,7 @@ func (x *GetPerformanceSheetRequest) String() string {
 func (*GetPerformanceSheetRequest) ProtoMessage() {}
 
 func (x *GetPerformanceSheetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[59]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4012,7 +4278,7 @@ func (x *GetPerformanceSheetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPerformanceSheetRequest.ProtoReflect.Descriptor instead.
 func (*GetPerformanceSheetRequest) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{59}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *GetPerformanceSheetRequest) GetSheetId() string {
@@ -4031,7 +4297,7 @@ type GetPerformanceSheetResponse struct {
 
 func (x *GetPerformanceSheetResponse) Reset() {
 	*x = GetPerformanceSheetResponse{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[60]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4043,7 +4309,7 @@ func (x *GetPerformanceSheetResponse) String() string {
 func (*GetPerformanceSheetResponse) ProtoMessage() {}
 
 func (x *GetPerformanceSheetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[60]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4056,7 +4322,7 @@ func (x *GetPerformanceSheetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPerformanceSheetResponse.ProtoReflect.Descriptor instead.
 func (*GetPerformanceSheetResponse) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{60}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *GetPerformanceSheetResponse) GetPerformanceSheet() *PerformanceSheet {
@@ -4077,7 +4343,7 @@ type ListPerformanceSheetsRequest struct {
 
 func (x *ListPerformanceSheetsRequest) Reset() {
 	*x = ListPerformanceSheetsRequest{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[61]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4089,7 +4355,7 @@ func (x *ListPerformanceSheetsRequest) String() string {
 func (*ListPerformanceSheetsRequest) ProtoMessage() {}
 
 func (x *ListPerformanceSheetsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[61]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4102,7 +4368,7 @@ func (x *ListPerformanceSheetsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPerformanceSheetsRequest.ProtoReflect.Descriptor instead.
 func (*ListPerformanceSheetsRequest) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{61}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ListPerformanceSheetsRequest) GetPeriodId() string {
@@ -4129,7 +4395,7 @@ type ListPerformanceSheetsResponse struct {
 
 func (x *ListPerformanceSheetsResponse) Reset() {
 	*x = ListPerformanceSheetsResponse{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[62]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4141,7 +4407,7 @@ func (x *ListPerformanceSheetsResponse) String() string {
 func (*ListPerformanceSheetsResponse) ProtoMessage() {}
 
 func (x *ListPerformanceSheetsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[62]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4154,7 +4420,7 @@ func (x *ListPerformanceSheetsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPerformanceSheetsResponse.ProtoReflect.Descriptor instead.
 func (*ListPerformanceSheetsResponse) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{62}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *ListPerformanceSheetsResponse) GetPerformanceSheets() []*PerformanceSheetSummary {
@@ -4175,7 +4441,7 @@ type StreamPerformanceSheetsRequest struct {
 
 func (x *StreamPerformanceSheetsRequest) Reset() {
 	*x = StreamPerformanceSheetsRequest{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[63]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4187,7 +4453,7 @@ func (x *StreamPerformanceSheetsRequest) String() string {
 func (*StreamPerformanceSheetsRequest) ProtoMessage() {}
 
 func (x *StreamPerformanceSheetsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[63]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4200,7 +4466,7 @@ func (x *StreamPerformanceSheetsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamPerformanceSheetsRequest.ProtoReflect.Descriptor instead.
 func (*StreamPerformanceSheetsRequest) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{63}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *StreamPerformanceSheetsRequest) GetPeriodId() string {
@@ -4226,7 +4492,7 @@ type StreamPerformanceSheetsResponse struct {
 
 func (x *StreamPerformanceSheetsResponse) Reset() {
 	*x = StreamPerformanceSheetsResponse{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[64]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4238,7 +4504,7 @@ func (x *StreamPerformanceSheetsResponse) String() string {
 func (*StreamPerformanceSheetsResponse) ProtoMessage() {}
 
 func (x *StreamPerformanceSheetsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[64]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4251,7 +4517,7 @@ func (x *StreamPerformanceSheetsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamPerformanceSheetsResponse.ProtoReflect.Descriptor instead.
 func (*StreamPerformanceSheetsResponse) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{64}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *StreamPerformanceSheetsResponse) GetPerformanceSheet() *PerformanceSheetSummary {
@@ -4270,7 +4536,7 @@ type ListPayrollResultsRequest struct {
 
 func (x *ListPayrollResultsRequest) Reset() {
 	*x = ListPayrollResultsRequest{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[65]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4282,7 +4548,7 @@ func (x *ListPayrollResultsRequest) String() string {
 func (*ListPayrollResultsRequest) ProtoMessage() {}
 
 func (x *ListPayrollResultsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[65]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4295,7 +4561,7 @@ func (x *ListPayrollResultsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPayrollResultsRequest.ProtoReflect.Descriptor instead.
 func (*ListPayrollResultsRequest) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{65}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *ListPayrollResultsRequest) GetPeriodId() string {
@@ -4315,7 +4581,7 @@ type ListPayrollResultsResponse struct {
 
 func (x *ListPayrollResultsResponse) Reset() {
 	*x = ListPayrollResultsResponse{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[66]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4327,7 +4593,7 @@ func (x *ListPayrollResultsResponse) String() string {
 func (*ListPayrollResultsResponse) ProtoMessage() {}
 
 func (x *ListPayrollResultsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[66]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4340,7 +4606,7 @@ func (x *ListPayrollResultsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPayrollResultsResponse.ProtoReflect.Descriptor instead.
 func (*ListPayrollResultsResponse) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{66}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ListPayrollResultsResponse) GetPayrollResults() []*PayrollResult {
@@ -4359,7 +4625,7 @@ type StreamPayrollResultsRequest struct {
 
 func (x *StreamPayrollResultsRequest) Reset() {
 	*x = StreamPayrollResultsRequest{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[67]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4371,7 +4637,7 @@ func (x *StreamPayrollResultsRequest) String() string {
 func (*StreamPayrollResultsRequest) ProtoMessage() {}
 
 func (x *StreamPayrollResultsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[67]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4384,7 +4650,7 @@ func (x *StreamPayrollResultsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamPayrollResultsRequest.ProtoReflect.Descriptor instead.
 func (*StreamPayrollResultsRequest) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{67}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *StreamPayrollResultsRequest) GetPeriodId() string {
@@ -4403,7 +4669,7 @@ type StreamPayrollResultsResponse struct {
 
 func (x *StreamPayrollResultsResponse) Reset() {
 	*x = StreamPayrollResultsResponse{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[68]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4415,7 +4681,7 @@ func (x *StreamPayrollResultsResponse) String() string {
 func (*StreamPayrollResultsResponse) ProtoMessage() {}
 
 func (x *StreamPayrollResultsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[68]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4428,7 +4694,7 @@ func (x *StreamPayrollResultsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamPayrollResultsResponse.ProtoReflect.Descriptor instead.
 func (*StreamPayrollResultsResponse) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{68}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *StreamPayrollResultsResponse) GetPayrollResult() *PayrollResult {
@@ -4448,7 +4714,7 @@ type StartClosePeriodRequest struct {
 
 func (x *StartClosePeriodRequest) Reset() {
 	*x = StartClosePeriodRequest{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[69]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4460,7 +4726,7 @@ func (x *StartClosePeriodRequest) String() string {
 func (*StartClosePeriodRequest) ProtoMessage() {}
 
 func (x *StartClosePeriodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[69]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4473,7 +4739,7 @@ func (x *StartClosePeriodRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartClosePeriodRequest.ProtoReflect.Descriptor instead.
 func (*StartClosePeriodRequest) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{69}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *StartClosePeriodRequest) GetIdempotencyKey() string {
@@ -4499,7 +4765,7 @@ type StartClosePeriodResponse struct {
 
 func (x *StartClosePeriodResponse) Reset() {
 	*x = StartClosePeriodResponse{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[70]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4511,7 +4777,7 @@ func (x *StartClosePeriodResponse) String() string {
 func (*StartClosePeriodResponse) ProtoMessage() {}
 
 func (x *StartClosePeriodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[70]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4524,7 +4790,7 @@ func (x *StartClosePeriodResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartClosePeriodResponse.ProtoReflect.Descriptor instead.
 func (*StartClosePeriodResponse) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{70}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *StartClosePeriodResponse) GetOperation() *ClosePeriodOperation {
@@ -4543,7 +4809,7 @@ type GetClosePeriodOperationRequest struct {
 
 func (x *GetClosePeriodOperationRequest) Reset() {
 	*x = GetClosePeriodOperationRequest{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[71]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4555,7 +4821,7 @@ func (x *GetClosePeriodOperationRequest) String() string {
 func (*GetClosePeriodOperationRequest) ProtoMessage() {}
 
 func (x *GetClosePeriodOperationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[71]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4568,7 +4834,7 @@ func (x *GetClosePeriodOperationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetClosePeriodOperationRequest.ProtoReflect.Descriptor instead.
 func (*GetClosePeriodOperationRequest) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{71}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *GetClosePeriodOperationRequest) GetOperationId() string {
@@ -4587,7 +4853,7 @@ type GetClosePeriodOperationResponse struct {
 
 func (x *GetClosePeriodOperationResponse) Reset() {
 	*x = GetClosePeriodOperationResponse{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[72]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4599,7 +4865,7 @@ func (x *GetClosePeriodOperationResponse) String() string {
 func (*GetClosePeriodOperationResponse) ProtoMessage() {}
 
 func (x *GetClosePeriodOperationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[72]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4612,7 +4878,7 @@ func (x *GetClosePeriodOperationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetClosePeriodOperationResponse.ProtoReflect.Descriptor instead.
 func (*GetClosePeriodOperationResponse) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{72}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *GetClosePeriodOperationResponse) GetOperation() *ClosePeriodOperation {
@@ -4631,7 +4897,7 @@ type WatchClosePeriodOperationRequest struct {
 
 func (x *WatchClosePeriodOperationRequest) Reset() {
 	*x = WatchClosePeriodOperationRequest{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[73]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4643,7 +4909,7 @@ func (x *WatchClosePeriodOperationRequest) String() string {
 func (*WatchClosePeriodOperationRequest) ProtoMessage() {}
 
 func (x *WatchClosePeriodOperationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[73]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4656,7 +4922,7 @@ func (x *WatchClosePeriodOperationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchClosePeriodOperationRequest.ProtoReflect.Descriptor instead.
 func (*WatchClosePeriodOperationRequest) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{73}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *WatchClosePeriodOperationRequest) GetOperationId() string {
@@ -4675,7 +4941,7 @@ type WatchClosePeriodOperationResponse struct {
 
 func (x *WatchClosePeriodOperationResponse) Reset() {
 	*x = WatchClosePeriodOperationResponse{}
-	mi := &file_api_motivation_v1_service_proto_msgTypes[74]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4687,7 +4953,7 @@ func (x *WatchClosePeriodOperationResponse) String() string {
 func (*WatchClosePeriodOperationResponse) ProtoMessage() {}
 
 func (x *WatchClosePeriodOperationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_motivation_v1_service_proto_msgTypes[74]
+	mi := &file_api_motivation_v1_service_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4700,7 +4966,7 @@ func (x *WatchClosePeriodOperationResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use WatchClosePeriodOperationResponse.ProtoReflect.Descriptor instead.
 func (*WatchClosePeriodOperationResponse) Descriptor() ([]byte, []int) {
-	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{74}
+	return file_api_motivation_v1_service_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *WatchClosePeriodOperationResponse) GetOperation() *ClosePeriodOperation {
@@ -4999,7 +5265,26 @@ const file_api_motivation_v1_service_proto_rawDesc = "" +
 	"\tperiod_id\x18\x02 \x01(\tBH\xfaBErC2>^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$\xb0\x01\x01R\bperiodId\x12 \n" +
 	"\auser_id\x18\x03 \x01(\x03B\a\xfaB\x04\"\x02 \x00R\x06userId\"m\n" +
 	"\x13IncludeUserResponse\x12V\n" +
-	"\x11performance_sheet\x18\x01 \x01(\v2\x1f.motivation.v1.PerformanceSheetB\b\xfaB\x05\x8a\x01\x02\x10\x01R\x10performanceSheet\"\xb0\x03\n" +
+	"\x11performance_sheet\x18\x01 \x01(\v2\x1f.motivation.v1.PerformanceSheetB\b\xfaB\x05\x8a\x01\x02\x10\x01R\x10performanceSheet\"M\n" +
+	"\x0fBonusEnrollment\x12 \n" +
+	"\auser_id\x18\x01 \x01(\x03B\a\xfaB\x04\"\x02 \x00R\x06userId\x12\x18\n" +
+	"\aenabled\x18\x02 \x01(\bR\aenabled\"=\n" +
+	"\x19GetBonusEnrollmentRequest\x12 \n" +
+	"\auser_id\x18\x01 \x01(\x03B\a\xfaB\x04\"\x02 \x00R\x06userId\"f\n" +
+	"\x1aGetBonusEnrollmentResponse\x12H\n" +
+	"\n" +
+	"enrollment\x18\x01 \x01(\v2\x1e.motivation.v1.BonusEnrollmentB\b\xfaB\x05\x8a\x01\x02\x10\x01R\n" +
+	"enrollment\"\xdf\x01\n" +
+	"\x19SetBonusEnrollmentRequest\x12q\n" +
+	"\x0fidempotency_key\x18\x01 \x01(\tBH\xfaBErC2>^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$\xb0\x01\x01R\x0eidempotencyKey\x12 \n" +
+	"\auser_id\x18\x02 \x01(\x03B\a\xfaB\x04\"\x02 \x00R\x06userId\x12\x1a\n" +
+	"\aenabled\x18\x03 \x01(\bH\x00R\aenabledB\x11\n" +
+	"\n" +
+	"enrollment\x12\x03\xf8B\x01\"f\n" +
+	"\x1aSetBonusEnrollmentResponse\x12H\n" +
+	"\n" +
+	"enrollment\x18\x01 \x01(\v2\x1e.motivation.v1.BonusEnrollmentB\b\xfaB\x05\x8a\x01\x02\x10\x01R\n" +
+	"enrollment\"\xb0\x03\n" +
 	"\x18SetCriterionScoreRequest\x12q\n" +
 	"\x0fidempotency_key\x18\x01 \x01(\tBH\xfaBErC2>^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$\xb0\x01\x01R\x0eidempotencyKey\x12c\n" +
 	"\bsheet_id\x18\x02 \x01(\tBH\xfaBErC2>^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$\xb0\x01\x01R\asheetId\x12v\n" +
@@ -5089,7 +5374,7 @@ const file_api_motivation_v1_service_proto_rawDesc = "" +
 	"\rCriterionType\x12\x1e\n" +
 	"\x1aCRITERION_TYPE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13CRITERION_TYPE_BASE\x10\x01\x12\x1a\n" +
-	"\x16CRITERION_TYPE_SPECIAL\x10\x022\xfc\x15\n" +
+	"\x16CRITERION_TYPE_SPECIAL\x10\x022\xd2\x17\n" +
 	"\x1cPerformanceEvaluationService\x12i\n" +
 	"\x12CreateBaseCriteria\x12(.motivation.v1.CreateBaseCriteriaRequest\x1a).motivation.v1.CreateBaseCriteriaResponse\x12i\n" +
 	"\x12UpdateBaseCriteria\x12(.motivation.v1.UpdateBaseCriteriaRequest\x1a).motivation.v1.UpdateBaseCriteriaResponse\x12`\n" +
@@ -5107,7 +5392,9 @@ const file_api_motivation_v1_service_proto_rawDesc = "" +
 	"\fReopenPeriod\x12\".motivation.v1.ReopenPeriodRequest\x1a#.motivation.v1.ReopenPeriodResponse\x12N\n" +
 	"\tGetPeriod\x12\x1f.motivation.v1.GetPeriodRequest\x1a .motivation.v1.GetPeriodResponse\x12T\n" +
 	"\vListPeriods\x12!.motivation.v1.ListPeriodsRequest\x1a\".motivation.v1.ListPeriodsResponse\x12T\n" +
-	"\vIncludeUser\x12!.motivation.v1.IncludeUserRequest\x1a\".motivation.v1.IncludeUserResponse\x12f\n" +
+	"\vIncludeUser\x12!.motivation.v1.IncludeUserRequest\x1a\".motivation.v1.IncludeUserResponse\x12i\n" +
+	"\x12GetBonusEnrollment\x12(.motivation.v1.GetBonusEnrollmentRequest\x1a).motivation.v1.GetBonusEnrollmentResponse\x12i\n" +
+	"\x12SetBonusEnrollment\x12(.motivation.v1.SetBonusEnrollmentRequest\x1a).motivation.v1.SetBonusEnrollmentResponse\x12f\n" +
 	"\x11SetCriterionScore\x12'.motivation.v1.SetCriterionScoreRequest\x1a(.motivation.v1.SetCriterionScoreResponse\x12Z\n" +
 	"\rSetAdjustment\x12#.motivation.v1.SetAdjustmentRequest\x1a$.motivation.v1.SetAdjustmentResponse\x12o\n" +
 	"\x14SavePerformanceSheet\x12*.motivation.v1.SavePerformanceSheetRequest\x1a+.motivation.v1.SavePerformanceSheetResponse\x12l\n" +
@@ -5134,7 +5421,7 @@ func file_api_motivation_v1_service_proto_rawDescGZIP() []byte {
 }
 
 var file_api_motivation_v1_service_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_api_motivation_v1_service_proto_msgTypes = make([]protoimpl.MessageInfo, 75)
+var file_api_motivation_v1_service_proto_msgTypes = make([]protoimpl.MessageInfo, 80)
 var file_api_motivation_v1_service_proto_goTypes = []any{
 	(PeriodStatus)(0),                         // 0: motivation.v1.PeriodStatus
 	(ClosePeriodOperationState)(0),            // 1: motivation.v1.ClosePeriodOperationState
@@ -5190,34 +5477,39 @@ var file_api_motivation_v1_service_proto_goTypes = []any{
 	(*ListPeriodsResponse)(nil),               // 51: motivation.v1.ListPeriodsResponse
 	(*IncludeUserRequest)(nil),                // 52: motivation.v1.IncludeUserRequest
 	(*IncludeUserResponse)(nil),               // 53: motivation.v1.IncludeUserResponse
-	(*SetCriterionScoreRequest)(nil),          // 54: motivation.v1.SetCriterionScoreRequest
-	(*SetCriterionScoreResponse)(nil),         // 55: motivation.v1.SetCriterionScoreResponse
-	(*SetAdjustmentRequest)(nil),              // 56: motivation.v1.SetAdjustmentRequest
-	(*SetAdjustmentResponse)(nil),             // 57: motivation.v1.SetAdjustmentResponse
-	(*SaveSheetScoreChange)(nil),              // 58: motivation.v1.SaveSheetScoreChange
-	(*SaveSheetAdjustmentChange)(nil),         // 59: motivation.v1.SaveSheetAdjustmentChange
-	(*SavePerformanceSheetRequest)(nil),       // 60: motivation.v1.SavePerformanceSheetRequest
-	(*SavePerformanceSheetResponse)(nil),      // 61: motivation.v1.SavePerformanceSheetResponse
-	(*GetPerformanceSheetRequest)(nil),        // 62: motivation.v1.GetPerformanceSheetRequest
-	(*GetPerformanceSheetResponse)(nil),       // 63: motivation.v1.GetPerformanceSheetResponse
-	(*ListPerformanceSheetsRequest)(nil),      // 64: motivation.v1.ListPerformanceSheetsRequest
-	(*ListPerformanceSheetsResponse)(nil),     // 65: motivation.v1.ListPerformanceSheetsResponse
-	(*StreamPerformanceSheetsRequest)(nil),    // 66: motivation.v1.StreamPerformanceSheetsRequest
-	(*StreamPerformanceSheetsResponse)(nil),   // 67: motivation.v1.StreamPerformanceSheetsResponse
-	(*ListPayrollResultsRequest)(nil),         // 68: motivation.v1.ListPayrollResultsRequest
-	(*ListPayrollResultsResponse)(nil),        // 69: motivation.v1.ListPayrollResultsResponse
-	(*StreamPayrollResultsRequest)(nil),       // 70: motivation.v1.StreamPayrollResultsRequest
-	(*StreamPayrollResultsResponse)(nil),      // 71: motivation.v1.StreamPayrollResultsResponse
-	(*StartClosePeriodRequest)(nil),           // 72: motivation.v1.StartClosePeriodRequest
-	(*StartClosePeriodResponse)(nil),          // 73: motivation.v1.StartClosePeriodResponse
-	(*GetClosePeriodOperationRequest)(nil),    // 74: motivation.v1.GetClosePeriodOperationRequest
-	(*GetClosePeriodOperationResponse)(nil),   // 75: motivation.v1.GetClosePeriodOperationResponse
-	(*WatchClosePeriodOperationRequest)(nil),  // 76: motivation.v1.WatchClosePeriodOperationRequest
-	(*WatchClosePeriodOperationResponse)(nil), // 77: motivation.v1.WatchClosePeriodOperationResponse
-	(*timestamppb.Timestamp)(nil),             // 78: google.protobuf.Timestamp
-	(*status.Status)(nil),                     // 79: google.rpc.Status
-	(*fieldmaskpb.FieldMask)(nil),             // 80: google.protobuf.FieldMask
-	(*descriptorpb.FieldOptions)(nil),         // 81: google.protobuf.FieldOptions
+	(*BonusEnrollment)(nil),                   // 54: motivation.v1.BonusEnrollment
+	(*GetBonusEnrollmentRequest)(nil),         // 55: motivation.v1.GetBonusEnrollmentRequest
+	(*GetBonusEnrollmentResponse)(nil),        // 56: motivation.v1.GetBonusEnrollmentResponse
+	(*SetBonusEnrollmentRequest)(nil),         // 57: motivation.v1.SetBonusEnrollmentRequest
+	(*SetBonusEnrollmentResponse)(nil),        // 58: motivation.v1.SetBonusEnrollmentResponse
+	(*SetCriterionScoreRequest)(nil),          // 59: motivation.v1.SetCriterionScoreRequest
+	(*SetCriterionScoreResponse)(nil),         // 60: motivation.v1.SetCriterionScoreResponse
+	(*SetAdjustmentRequest)(nil),              // 61: motivation.v1.SetAdjustmentRequest
+	(*SetAdjustmentResponse)(nil),             // 62: motivation.v1.SetAdjustmentResponse
+	(*SaveSheetScoreChange)(nil),              // 63: motivation.v1.SaveSheetScoreChange
+	(*SaveSheetAdjustmentChange)(nil),         // 64: motivation.v1.SaveSheetAdjustmentChange
+	(*SavePerformanceSheetRequest)(nil),       // 65: motivation.v1.SavePerformanceSheetRequest
+	(*SavePerformanceSheetResponse)(nil),      // 66: motivation.v1.SavePerformanceSheetResponse
+	(*GetPerformanceSheetRequest)(nil),        // 67: motivation.v1.GetPerformanceSheetRequest
+	(*GetPerformanceSheetResponse)(nil),       // 68: motivation.v1.GetPerformanceSheetResponse
+	(*ListPerformanceSheetsRequest)(nil),      // 69: motivation.v1.ListPerformanceSheetsRequest
+	(*ListPerformanceSheetsResponse)(nil),     // 70: motivation.v1.ListPerformanceSheetsResponse
+	(*StreamPerformanceSheetsRequest)(nil),    // 71: motivation.v1.StreamPerformanceSheetsRequest
+	(*StreamPerformanceSheetsResponse)(nil),   // 72: motivation.v1.StreamPerformanceSheetsResponse
+	(*ListPayrollResultsRequest)(nil),         // 73: motivation.v1.ListPayrollResultsRequest
+	(*ListPayrollResultsResponse)(nil),        // 74: motivation.v1.ListPayrollResultsResponse
+	(*StreamPayrollResultsRequest)(nil),       // 75: motivation.v1.StreamPayrollResultsRequest
+	(*StreamPayrollResultsResponse)(nil),      // 76: motivation.v1.StreamPayrollResultsResponse
+	(*StartClosePeriodRequest)(nil),           // 77: motivation.v1.StartClosePeriodRequest
+	(*StartClosePeriodResponse)(nil),          // 78: motivation.v1.StartClosePeriodResponse
+	(*GetClosePeriodOperationRequest)(nil),    // 79: motivation.v1.GetClosePeriodOperationRequest
+	(*GetClosePeriodOperationResponse)(nil),   // 80: motivation.v1.GetClosePeriodOperationResponse
+	(*WatchClosePeriodOperationRequest)(nil),  // 81: motivation.v1.WatchClosePeriodOperationRequest
+	(*WatchClosePeriodOperationResponse)(nil), // 82: motivation.v1.WatchClosePeriodOperationResponse
+	(*timestamppb.Timestamp)(nil),             // 83: google.protobuf.Timestamp
+	(*status.Status)(nil),                     // 84: google.rpc.Status
+	(*fieldmaskpb.FieldMask)(nil),             // 85: google.protobuf.FieldMask
+	(*descriptorpb.FieldOptions)(nil),         // 86: google.protobuf.FieldOptions
 }
 var file_api_motivation_v1_service_proto_depIdxs = []int32{
 	3,   // 0: motivation.v1.BaseCriteria.valid_from:type_name -> motivation.v1.Date
@@ -5234,7 +5526,7 @@ var file_api_motivation_v1_service_proto_depIdxs = []int32{
 	4,   // 11: motivation.v1.Period.stamped_cap:type_name -> motivation.v1.Coefficient
 	4,   // 12: motivation.v1.PerformanceSheetSummary.coefficient:type_name -> motivation.v1.Coefficient
 	11,  // 13: motivation.v1.PerformanceSheetSummary.actions:type_name -> motivation.v1.SheetActions
-	78,  // 14: motivation.v1.ScoreChange.changed_at:type_name -> google.protobuf.Timestamp
+	83,  // 14: motivation.v1.ScoreChange.changed_at:type_name -> google.protobuf.Timestamp
 	12,  // 15: motivation.v1.SheetCriterion.history:type_name -> motivation.v1.ScoreChange
 	2,   // 16: motivation.v1.SheetCriterion.type:type_name -> motivation.v1.CriterionType
 	12,  // 17: motivation.v1.Adjustment.history:type_name -> motivation.v1.ScoreChange
@@ -5244,15 +5536,15 @@ var file_api_motivation_v1_service_proto_depIdxs = []int32{
 	4,   // 21: motivation.v1.PayrollResult.coefficient:type_name -> motivation.v1.Coefficient
 	4,   // 22: motivation.v1.CoefficientCap.value:type_name -> motivation.v1.Coefficient
 	1,   // 23: motivation.v1.ClosePeriodOperation.state:type_name -> motivation.v1.ClosePeriodOperationState
-	78,  // 24: motivation.v1.ClosePeriodOperation.created_at:type_name -> google.protobuf.Timestamp
-	78,  // 25: motivation.v1.ClosePeriodOperation.started_at:type_name -> google.protobuf.Timestamp
-	78,  // 26: motivation.v1.ClosePeriodOperation.finished_at:type_name -> google.protobuf.Timestamp
+	83,  // 24: motivation.v1.ClosePeriodOperation.created_at:type_name -> google.protobuf.Timestamp
+	83,  // 25: motivation.v1.ClosePeriodOperation.started_at:type_name -> google.protobuf.Timestamp
+	83,  // 26: motivation.v1.ClosePeriodOperation.finished_at:type_name -> google.protobuf.Timestamp
 	9,   // 27: motivation.v1.ClosePeriodOperation.result:type_name -> motivation.v1.Period
-	79,  // 28: motivation.v1.ClosePeriodOperation.error:type_name -> google.rpc.Status
+	84,  // 28: motivation.v1.ClosePeriodOperation.error:type_name -> google.rpc.Status
 	3,   // 29: motivation.v1.CreateBaseCriteriaRequest.valid_from:type_name -> motivation.v1.Date
 	3,   // 30: motivation.v1.CreateBaseCriteriaRequest.valid_to:type_name -> motivation.v1.Date
 	5,   // 31: motivation.v1.CreateBaseCriteriaResponse.base_criteria:type_name -> motivation.v1.BaseCriteria
-	80,  // 32: motivation.v1.UpdateBaseCriteriaRequest.update_mask:type_name -> google.protobuf.FieldMask
+	85,  // 32: motivation.v1.UpdateBaseCriteriaRequest.update_mask:type_name -> google.protobuf.FieldMask
 	3,   // 33: motivation.v1.UpdateBaseCriteriaRequest.valid_to:type_name -> motivation.v1.Date
 	5,   // 34: motivation.v1.UpdateBaseCriteriaResponse.base_criteria:type_name -> motivation.v1.BaseCriteria
 	5,   // 35: motivation.v1.GetBaseCriteriaResponse.base_criteria:type_name -> motivation.v1.BaseCriteria
@@ -5261,7 +5553,7 @@ var file_api_motivation_v1_service_proto_depIdxs = []int32{
 	3,   // 38: motivation.v1.CreateCriterionRequest.valid_from:type_name -> motivation.v1.Date
 	3,   // 39: motivation.v1.CreateCriterionRequest.valid_to:type_name -> motivation.v1.Date
 	6,   // 40: motivation.v1.CreateCriterionResponse.criterion:type_name -> motivation.v1.Criterion
-	80,  // 41: motivation.v1.UpdateCriterionRequest.update_mask:type_name -> google.protobuf.FieldMask
+	85,  // 41: motivation.v1.UpdateCriterionRequest.update_mask:type_name -> google.protobuf.FieldMask
 	3,   // 42: motivation.v1.UpdateCriterionRequest.valid_to:type_name -> motivation.v1.Date
 	6,   // 43: motivation.v1.UpdateCriterionResponse.criterion:type_name -> motivation.v1.Criterion
 	6,   // 44: motivation.v1.GetCriterionResponse.criterion:type_name -> motivation.v1.Criterion
@@ -5270,8 +5562,8 @@ var file_api_motivation_v1_service_proto_depIdxs = []int32{
 	17,  // 47: motivation.v1.GetCoefficientCapResponse.coefficient_cap:type_name -> motivation.v1.CoefficientCap
 	17,  // 48: motivation.v1.SetCoefficientCapResponse.coefficient_cap:type_name -> motivation.v1.CoefficientCap
 	4,   // 49: motivation.v1.CoefficientCapHistoryBaseline.coefficient_cap:type_name -> motivation.v1.Coefficient
-	78,  // 50: motivation.v1.CoefficientCapHistoryBaseline.recorded_at:type_name -> google.protobuf.Timestamp
-	78,  // 51: motivation.v1.CoefficientCapHistoryEntry.recorded_at:type_name -> google.protobuf.Timestamp
+	83,  // 50: motivation.v1.CoefficientCapHistoryBaseline.recorded_at:type_name -> google.protobuf.Timestamp
+	83,  // 51: motivation.v1.CoefficientCapHistoryEntry.recorded_at:type_name -> google.protobuf.Timestamp
 	4,   // 52: motivation.v1.CoefficientCapHistoryEntry.previous_cap:type_name -> motivation.v1.Coefficient
 	4,   // 53: motivation.v1.CoefficientCapHistoryEntry.new_cap:type_name -> motivation.v1.Coefficient
 	41,  // 54: motivation.v1.ListCoefficientCapHistoryResponse.baseline:type_name -> motivation.v1.CoefficientCapHistoryBaseline
@@ -5281,81 +5573,87 @@ var file_api_motivation_v1_service_proto_depIdxs = []int32{
 	9,   // 58: motivation.v1.GetPeriodResponse.period:type_name -> motivation.v1.Period
 	8,   // 59: motivation.v1.ListPeriodsResponse.periods:type_name -> motivation.v1.PeriodSummary
 	15,  // 60: motivation.v1.IncludeUserResponse.performance_sheet:type_name -> motivation.v1.PerformanceSheet
-	13,  // 61: motivation.v1.SetCriterionScoreResponse.sheet_criterion:type_name -> motivation.v1.SheetCriterion
-	14,  // 62: motivation.v1.SetAdjustmentResponse.adjustment:type_name -> motivation.v1.Adjustment
-	58,  // 63: motivation.v1.SavePerformanceSheetRequest.scores:type_name -> motivation.v1.SaveSheetScoreChange
-	59,  // 64: motivation.v1.SavePerformanceSheetRequest.adjustment:type_name -> motivation.v1.SaveSheetAdjustmentChange
-	15,  // 65: motivation.v1.SavePerformanceSheetResponse.performance_sheet:type_name -> motivation.v1.PerformanceSheet
-	15,  // 66: motivation.v1.GetPerformanceSheetResponse.performance_sheet:type_name -> motivation.v1.PerformanceSheet
-	18,  // 67: motivation.v1.ListPerformanceSheetsRequest.user_id_filter:type_name -> motivation.v1.UserIDFilter
-	10,  // 68: motivation.v1.ListPerformanceSheetsResponse.performance_sheets:type_name -> motivation.v1.PerformanceSheetSummary
-	18,  // 69: motivation.v1.StreamPerformanceSheetsRequest.user_id_filter:type_name -> motivation.v1.UserIDFilter
-	10,  // 70: motivation.v1.StreamPerformanceSheetsResponse.performance_sheet:type_name -> motivation.v1.PerformanceSheetSummary
-	16,  // 71: motivation.v1.ListPayrollResultsResponse.payroll_results:type_name -> motivation.v1.PayrollResult
-	16,  // 72: motivation.v1.StreamPayrollResultsResponse.payroll_result:type_name -> motivation.v1.PayrollResult
-	19,  // 73: motivation.v1.StartClosePeriodResponse.operation:type_name -> motivation.v1.ClosePeriodOperation
-	19,  // 74: motivation.v1.GetClosePeriodOperationResponse.operation:type_name -> motivation.v1.ClosePeriodOperation
-	19,  // 75: motivation.v1.WatchClosePeriodOperationResponse.operation:type_name -> motivation.v1.ClosePeriodOperation
-	81,  // 76: motivation.v1.allowed_field_mask_path:extendee -> google.protobuf.FieldOptions
-	20,  // 77: motivation.v1.PerformanceEvaluationService.CreateBaseCriteria:input_type -> motivation.v1.CreateBaseCriteriaRequest
-	22,  // 78: motivation.v1.PerformanceEvaluationService.UpdateBaseCriteria:input_type -> motivation.v1.UpdateBaseCriteriaRequest
-	24,  // 79: motivation.v1.PerformanceEvaluationService.GetBaseCriteria:input_type -> motivation.v1.GetBaseCriteriaRequest
-	26,  // 80: motivation.v1.PerformanceEvaluationService.ListBaseCriteria:input_type -> motivation.v1.ListBaseCriteriaRequest
-	28,  // 81: motivation.v1.PerformanceEvaluationService.CreateCriterion:input_type -> motivation.v1.CreateCriterionRequest
-	30,  // 82: motivation.v1.PerformanceEvaluationService.UpdateCriterion:input_type -> motivation.v1.UpdateCriterionRequest
-	32,  // 83: motivation.v1.PerformanceEvaluationService.GetCriterion:input_type -> motivation.v1.GetCriterionRequest
-	34,  // 84: motivation.v1.PerformanceEvaluationService.ListCriteria:input_type -> motivation.v1.ListCriteriaRequest
-	36,  // 85: motivation.v1.PerformanceEvaluationService.GetCoefficientCap:input_type -> motivation.v1.GetCoefficientCapRequest
-	38,  // 86: motivation.v1.PerformanceEvaluationService.SetCoefficientCap:input_type -> motivation.v1.SetCoefficientCapRequest
-	40,  // 87: motivation.v1.PerformanceEvaluationService.ListCoefficientCapHistory:input_type -> motivation.v1.ListCoefficientCapHistoryRequest
-	44,  // 88: motivation.v1.PerformanceEvaluationService.OpenPeriod:input_type -> motivation.v1.OpenPeriodRequest
-	46,  // 89: motivation.v1.PerformanceEvaluationService.ReopenPeriod:input_type -> motivation.v1.ReopenPeriodRequest
-	48,  // 90: motivation.v1.PerformanceEvaluationService.GetPeriod:input_type -> motivation.v1.GetPeriodRequest
-	50,  // 91: motivation.v1.PerformanceEvaluationService.ListPeriods:input_type -> motivation.v1.ListPeriodsRequest
-	52,  // 92: motivation.v1.PerformanceEvaluationService.IncludeUser:input_type -> motivation.v1.IncludeUserRequest
-	54,  // 93: motivation.v1.PerformanceEvaluationService.SetCriterionScore:input_type -> motivation.v1.SetCriterionScoreRequest
-	56,  // 94: motivation.v1.PerformanceEvaluationService.SetAdjustment:input_type -> motivation.v1.SetAdjustmentRequest
-	60,  // 95: motivation.v1.PerformanceEvaluationService.SavePerformanceSheet:input_type -> motivation.v1.SavePerformanceSheetRequest
-	62,  // 96: motivation.v1.PerformanceEvaluationService.GetPerformanceSheet:input_type -> motivation.v1.GetPerformanceSheetRequest
-	64,  // 97: motivation.v1.PerformanceEvaluationService.ListPerformanceSheets:input_type -> motivation.v1.ListPerformanceSheetsRequest
-	66,  // 98: motivation.v1.PerformanceEvaluationService.StreamPerformanceSheets:input_type -> motivation.v1.StreamPerformanceSheetsRequest
-	68,  // 99: motivation.v1.PerformanceEvaluationService.ListPayrollResults:input_type -> motivation.v1.ListPayrollResultsRequest
-	70,  // 100: motivation.v1.PerformanceEvaluationService.StreamPayrollResults:input_type -> motivation.v1.StreamPayrollResultsRequest
-	72,  // 101: motivation.v1.PerformanceEvaluationService.StartClosePeriod:input_type -> motivation.v1.StartClosePeriodRequest
-	74,  // 102: motivation.v1.PerformanceEvaluationService.GetClosePeriodOperation:input_type -> motivation.v1.GetClosePeriodOperationRequest
-	76,  // 103: motivation.v1.PerformanceEvaluationService.WatchClosePeriodOperation:input_type -> motivation.v1.WatchClosePeriodOperationRequest
-	21,  // 104: motivation.v1.PerformanceEvaluationService.CreateBaseCriteria:output_type -> motivation.v1.CreateBaseCriteriaResponse
-	23,  // 105: motivation.v1.PerformanceEvaluationService.UpdateBaseCriteria:output_type -> motivation.v1.UpdateBaseCriteriaResponse
-	25,  // 106: motivation.v1.PerformanceEvaluationService.GetBaseCriteria:output_type -> motivation.v1.GetBaseCriteriaResponse
-	27,  // 107: motivation.v1.PerformanceEvaluationService.ListBaseCriteria:output_type -> motivation.v1.ListBaseCriteriaResponse
-	29,  // 108: motivation.v1.PerformanceEvaluationService.CreateCriterion:output_type -> motivation.v1.CreateCriterionResponse
-	31,  // 109: motivation.v1.PerformanceEvaluationService.UpdateCriterion:output_type -> motivation.v1.UpdateCriterionResponse
-	33,  // 110: motivation.v1.PerformanceEvaluationService.GetCriterion:output_type -> motivation.v1.GetCriterionResponse
-	35,  // 111: motivation.v1.PerformanceEvaluationService.ListCriteria:output_type -> motivation.v1.ListCriteriaResponse
-	37,  // 112: motivation.v1.PerformanceEvaluationService.GetCoefficientCap:output_type -> motivation.v1.GetCoefficientCapResponse
-	39,  // 113: motivation.v1.PerformanceEvaluationService.SetCoefficientCap:output_type -> motivation.v1.SetCoefficientCapResponse
-	43,  // 114: motivation.v1.PerformanceEvaluationService.ListCoefficientCapHistory:output_type -> motivation.v1.ListCoefficientCapHistoryResponse
-	45,  // 115: motivation.v1.PerformanceEvaluationService.OpenPeriod:output_type -> motivation.v1.OpenPeriodResponse
-	47,  // 116: motivation.v1.PerformanceEvaluationService.ReopenPeriod:output_type -> motivation.v1.ReopenPeriodResponse
-	49,  // 117: motivation.v1.PerformanceEvaluationService.GetPeriod:output_type -> motivation.v1.GetPeriodResponse
-	51,  // 118: motivation.v1.PerformanceEvaluationService.ListPeriods:output_type -> motivation.v1.ListPeriodsResponse
-	53,  // 119: motivation.v1.PerformanceEvaluationService.IncludeUser:output_type -> motivation.v1.IncludeUserResponse
-	55,  // 120: motivation.v1.PerformanceEvaluationService.SetCriterionScore:output_type -> motivation.v1.SetCriterionScoreResponse
-	57,  // 121: motivation.v1.PerformanceEvaluationService.SetAdjustment:output_type -> motivation.v1.SetAdjustmentResponse
-	61,  // 122: motivation.v1.PerformanceEvaluationService.SavePerformanceSheet:output_type -> motivation.v1.SavePerformanceSheetResponse
-	63,  // 123: motivation.v1.PerformanceEvaluationService.GetPerformanceSheet:output_type -> motivation.v1.GetPerformanceSheetResponse
-	65,  // 124: motivation.v1.PerformanceEvaluationService.ListPerformanceSheets:output_type -> motivation.v1.ListPerformanceSheetsResponse
-	67,  // 125: motivation.v1.PerformanceEvaluationService.StreamPerformanceSheets:output_type -> motivation.v1.StreamPerformanceSheetsResponse
-	69,  // 126: motivation.v1.PerformanceEvaluationService.ListPayrollResults:output_type -> motivation.v1.ListPayrollResultsResponse
-	71,  // 127: motivation.v1.PerformanceEvaluationService.StreamPayrollResults:output_type -> motivation.v1.StreamPayrollResultsResponse
-	73,  // 128: motivation.v1.PerformanceEvaluationService.StartClosePeriod:output_type -> motivation.v1.StartClosePeriodResponse
-	75,  // 129: motivation.v1.PerformanceEvaluationService.GetClosePeriodOperation:output_type -> motivation.v1.GetClosePeriodOperationResponse
-	77,  // 130: motivation.v1.PerformanceEvaluationService.WatchClosePeriodOperation:output_type -> motivation.v1.WatchClosePeriodOperationResponse
-	104, // [104:131] is the sub-list for method output_type
-	77,  // [77:104] is the sub-list for method input_type
-	77,  // [77:77] is the sub-list for extension type_name
-	76,  // [76:77] is the sub-list for extension extendee
-	0,   // [0:76] is the sub-list for field type_name
+	54,  // 61: motivation.v1.GetBonusEnrollmentResponse.enrollment:type_name -> motivation.v1.BonusEnrollment
+	54,  // 62: motivation.v1.SetBonusEnrollmentResponse.enrollment:type_name -> motivation.v1.BonusEnrollment
+	13,  // 63: motivation.v1.SetCriterionScoreResponse.sheet_criterion:type_name -> motivation.v1.SheetCriterion
+	14,  // 64: motivation.v1.SetAdjustmentResponse.adjustment:type_name -> motivation.v1.Adjustment
+	63,  // 65: motivation.v1.SavePerformanceSheetRequest.scores:type_name -> motivation.v1.SaveSheetScoreChange
+	64,  // 66: motivation.v1.SavePerformanceSheetRequest.adjustment:type_name -> motivation.v1.SaveSheetAdjustmentChange
+	15,  // 67: motivation.v1.SavePerformanceSheetResponse.performance_sheet:type_name -> motivation.v1.PerformanceSheet
+	15,  // 68: motivation.v1.GetPerformanceSheetResponse.performance_sheet:type_name -> motivation.v1.PerformanceSheet
+	18,  // 69: motivation.v1.ListPerformanceSheetsRequest.user_id_filter:type_name -> motivation.v1.UserIDFilter
+	10,  // 70: motivation.v1.ListPerformanceSheetsResponse.performance_sheets:type_name -> motivation.v1.PerformanceSheetSummary
+	18,  // 71: motivation.v1.StreamPerformanceSheetsRequest.user_id_filter:type_name -> motivation.v1.UserIDFilter
+	10,  // 72: motivation.v1.StreamPerformanceSheetsResponse.performance_sheet:type_name -> motivation.v1.PerformanceSheetSummary
+	16,  // 73: motivation.v1.ListPayrollResultsResponse.payroll_results:type_name -> motivation.v1.PayrollResult
+	16,  // 74: motivation.v1.StreamPayrollResultsResponse.payroll_result:type_name -> motivation.v1.PayrollResult
+	19,  // 75: motivation.v1.StartClosePeriodResponse.operation:type_name -> motivation.v1.ClosePeriodOperation
+	19,  // 76: motivation.v1.GetClosePeriodOperationResponse.operation:type_name -> motivation.v1.ClosePeriodOperation
+	19,  // 77: motivation.v1.WatchClosePeriodOperationResponse.operation:type_name -> motivation.v1.ClosePeriodOperation
+	86,  // 78: motivation.v1.allowed_field_mask_path:extendee -> google.protobuf.FieldOptions
+	20,  // 79: motivation.v1.PerformanceEvaluationService.CreateBaseCriteria:input_type -> motivation.v1.CreateBaseCriteriaRequest
+	22,  // 80: motivation.v1.PerformanceEvaluationService.UpdateBaseCriteria:input_type -> motivation.v1.UpdateBaseCriteriaRequest
+	24,  // 81: motivation.v1.PerformanceEvaluationService.GetBaseCriteria:input_type -> motivation.v1.GetBaseCriteriaRequest
+	26,  // 82: motivation.v1.PerformanceEvaluationService.ListBaseCriteria:input_type -> motivation.v1.ListBaseCriteriaRequest
+	28,  // 83: motivation.v1.PerformanceEvaluationService.CreateCriterion:input_type -> motivation.v1.CreateCriterionRequest
+	30,  // 84: motivation.v1.PerformanceEvaluationService.UpdateCriterion:input_type -> motivation.v1.UpdateCriterionRequest
+	32,  // 85: motivation.v1.PerformanceEvaluationService.GetCriterion:input_type -> motivation.v1.GetCriterionRequest
+	34,  // 86: motivation.v1.PerformanceEvaluationService.ListCriteria:input_type -> motivation.v1.ListCriteriaRequest
+	36,  // 87: motivation.v1.PerformanceEvaluationService.GetCoefficientCap:input_type -> motivation.v1.GetCoefficientCapRequest
+	38,  // 88: motivation.v1.PerformanceEvaluationService.SetCoefficientCap:input_type -> motivation.v1.SetCoefficientCapRequest
+	40,  // 89: motivation.v1.PerformanceEvaluationService.ListCoefficientCapHistory:input_type -> motivation.v1.ListCoefficientCapHistoryRequest
+	44,  // 90: motivation.v1.PerformanceEvaluationService.OpenPeriod:input_type -> motivation.v1.OpenPeriodRequest
+	46,  // 91: motivation.v1.PerformanceEvaluationService.ReopenPeriod:input_type -> motivation.v1.ReopenPeriodRequest
+	48,  // 92: motivation.v1.PerformanceEvaluationService.GetPeriod:input_type -> motivation.v1.GetPeriodRequest
+	50,  // 93: motivation.v1.PerformanceEvaluationService.ListPeriods:input_type -> motivation.v1.ListPeriodsRequest
+	52,  // 94: motivation.v1.PerformanceEvaluationService.IncludeUser:input_type -> motivation.v1.IncludeUserRequest
+	55,  // 95: motivation.v1.PerformanceEvaluationService.GetBonusEnrollment:input_type -> motivation.v1.GetBonusEnrollmentRequest
+	57,  // 96: motivation.v1.PerformanceEvaluationService.SetBonusEnrollment:input_type -> motivation.v1.SetBonusEnrollmentRequest
+	59,  // 97: motivation.v1.PerformanceEvaluationService.SetCriterionScore:input_type -> motivation.v1.SetCriterionScoreRequest
+	61,  // 98: motivation.v1.PerformanceEvaluationService.SetAdjustment:input_type -> motivation.v1.SetAdjustmentRequest
+	65,  // 99: motivation.v1.PerformanceEvaluationService.SavePerformanceSheet:input_type -> motivation.v1.SavePerformanceSheetRequest
+	67,  // 100: motivation.v1.PerformanceEvaluationService.GetPerformanceSheet:input_type -> motivation.v1.GetPerformanceSheetRequest
+	69,  // 101: motivation.v1.PerformanceEvaluationService.ListPerformanceSheets:input_type -> motivation.v1.ListPerformanceSheetsRequest
+	71,  // 102: motivation.v1.PerformanceEvaluationService.StreamPerformanceSheets:input_type -> motivation.v1.StreamPerformanceSheetsRequest
+	73,  // 103: motivation.v1.PerformanceEvaluationService.ListPayrollResults:input_type -> motivation.v1.ListPayrollResultsRequest
+	75,  // 104: motivation.v1.PerformanceEvaluationService.StreamPayrollResults:input_type -> motivation.v1.StreamPayrollResultsRequest
+	77,  // 105: motivation.v1.PerformanceEvaluationService.StartClosePeriod:input_type -> motivation.v1.StartClosePeriodRequest
+	79,  // 106: motivation.v1.PerformanceEvaluationService.GetClosePeriodOperation:input_type -> motivation.v1.GetClosePeriodOperationRequest
+	81,  // 107: motivation.v1.PerformanceEvaluationService.WatchClosePeriodOperation:input_type -> motivation.v1.WatchClosePeriodOperationRequest
+	21,  // 108: motivation.v1.PerformanceEvaluationService.CreateBaseCriteria:output_type -> motivation.v1.CreateBaseCriteriaResponse
+	23,  // 109: motivation.v1.PerformanceEvaluationService.UpdateBaseCriteria:output_type -> motivation.v1.UpdateBaseCriteriaResponse
+	25,  // 110: motivation.v1.PerformanceEvaluationService.GetBaseCriteria:output_type -> motivation.v1.GetBaseCriteriaResponse
+	27,  // 111: motivation.v1.PerformanceEvaluationService.ListBaseCriteria:output_type -> motivation.v1.ListBaseCriteriaResponse
+	29,  // 112: motivation.v1.PerformanceEvaluationService.CreateCriterion:output_type -> motivation.v1.CreateCriterionResponse
+	31,  // 113: motivation.v1.PerformanceEvaluationService.UpdateCriterion:output_type -> motivation.v1.UpdateCriterionResponse
+	33,  // 114: motivation.v1.PerformanceEvaluationService.GetCriterion:output_type -> motivation.v1.GetCriterionResponse
+	35,  // 115: motivation.v1.PerformanceEvaluationService.ListCriteria:output_type -> motivation.v1.ListCriteriaResponse
+	37,  // 116: motivation.v1.PerformanceEvaluationService.GetCoefficientCap:output_type -> motivation.v1.GetCoefficientCapResponse
+	39,  // 117: motivation.v1.PerformanceEvaluationService.SetCoefficientCap:output_type -> motivation.v1.SetCoefficientCapResponse
+	43,  // 118: motivation.v1.PerformanceEvaluationService.ListCoefficientCapHistory:output_type -> motivation.v1.ListCoefficientCapHistoryResponse
+	45,  // 119: motivation.v1.PerformanceEvaluationService.OpenPeriod:output_type -> motivation.v1.OpenPeriodResponse
+	47,  // 120: motivation.v1.PerformanceEvaluationService.ReopenPeriod:output_type -> motivation.v1.ReopenPeriodResponse
+	49,  // 121: motivation.v1.PerformanceEvaluationService.GetPeriod:output_type -> motivation.v1.GetPeriodResponse
+	51,  // 122: motivation.v1.PerformanceEvaluationService.ListPeriods:output_type -> motivation.v1.ListPeriodsResponse
+	53,  // 123: motivation.v1.PerformanceEvaluationService.IncludeUser:output_type -> motivation.v1.IncludeUserResponse
+	56,  // 124: motivation.v1.PerformanceEvaluationService.GetBonusEnrollment:output_type -> motivation.v1.GetBonusEnrollmentResponse
+	58,  // 125: motivation.v1.PerformanceEvaluationService.SetBonusEnrollment:output_type -> motivation.v1.SetBonusEnrollmentResponse
+	60,  // 126: motivation.v1.PerformanceEvaluationService.SetCriterionScore:output_type -> motivation.v1.SetCriterionScoreResponse
+	62,  // 127: motivation.v1.PerformanceEvaluationService.SetAdjustment:output_type -> motivation.v1.SetAdjustmentResponse
+	66,  // 128: motivation.v1.PerformanceEvaluationService.SavePerformanceSheet:output_type -> motivation.v1.SavePerformanceSheetResponse
+	68,  // 129: motivation.v1.PerformanceEvaluationService.GetPerformanceSheet:output_type -> motivation.v1.GetPerformanceSheetResponse
+	70,  // 130: motivation.v1.PerformanceEvaluationService.ListPerformanceSheets:output_type -> motivation.v1.ListPerformanceSheetsResponse
+	72,  // 131: motivation.v1.PerformanceEvaluationService.StreamPerformanceSheets:output_type -> motivation.v1.StreamPerformanceSheetsResponse
+	74,  // 132: motivation.v1.PerformanceEvaluationService.ListPayrollResults:output_type -> motivation.v1.ListPayrollResultsResponse
+	76,  // 133: motivation.v1.PerformanceEvaluationService.StreamPayrollResults:output_type -> motivation.v1.StreamPayrollResultsResponse
+	78,  // 134: motivation.v1.PerformanceEvaluationService.StartClosePeriod:output_type -> motivation.v1.StartClosePeriodResponse
+	80,  // 135: motivation.v1.PerformanceEvaluationService.GetClosePeriodOperation:output_type -> motivation.v1.GetClosePeriodOperationResponse
+	82,  // 136: motivation.v1.PerformanceEvaluationService.WatchClosePeriodOperation:output_type -> motivation.v1.WatchClosePeriodOperationResponse
+	108, // [108:137] is the sub-list for method output_type
+	79,  // [79:108] is the sub-list for method input_type
+	79,  // [79:79] is the sub-list for extension type_name
+	78,  // [78:79] is the sub-list for extension extendee
+	0,   // [0:78] is the sub-list for field type_name
 }
 
 func init() { file_api_motivation_v1_service_proto_init() }
@@ -5386,28 +5684,31 @@ func file_api_motivation_v1_service_proto_init() {
 	file_api_motivation_v1_service_proto_msgTypes[25].OneofWrappers = []any{}
 	file_api_motivation_v1_service_proto_msgTypes[27].OneofWrappers = []any{}
 	file_api_motivation_v1_service_proto_msgTypes[31].OneofWrappers = []any{}
-	file_api_motivation_v1_service_proto_msgTypes[51].OneofWrappers = []any{
-		(*SetCriterionScoreRequest_Score)(nil),
-	}
-	file_api_motivation_v1_service_proto_msgTypes[53].OneofWrappers = []any{
-		(*SetAdjustmentRequest_Value)(nil),
-	}
-	file_api_motivation_v1_service_proto_msgTypes[55].OneofWrappers = []any{
-		(*SaveSheetScoreChange_Score)(nil),
+	file_api_motivation_v1_service_proto_msgTypes[54].OneofWrappers = []any{
+		(*SetBonusEnrollmentRequest_Enabled)(nil),
 	}
 	file_api_motivation_v1_service_proto_msgTypes[56].OneofWrappers = []any{
+		(*SetCriterionScoreRequest_Score)(nil),
+	}
+	file_api_motivation_v1_service_proto_msgTypes[58].OneofWrappers = []any{
+		(*SetAdjustmentRequest_Value)(nil),
+	}
+	file_api_motivation_v1_service_proto_msgTypes[60].OneofWrappers = []any{
+		(*SaveSheetScoreChange_Score)(nil),
+	}
+	file_api_motivation_v1_service_proto_msgTypes[61].OneofWrappers = []any{
 		(*SaveSheetAdjustmentChange_Value)(nil),
 	}
-	file_api_motivation_v1_service_proto_msgTypes[57].OneofWrappers = []any{}
-	file_api_motivation_v1_service_proto_msgTypes[61].OneofWrappers = []any{}
-	file_api_motivation_v1_service_proto_msgTypes[63].OneofWrappers = []any{}
+	file_api_motivation_v1_service_proto_msgTypes[62].OneofWrappers = []any{}
+	file_api_motivation_v1_service_proto_msgTypes[66].OneofWrappers = []any{}
+	file_api_motivation_v1_service_proto_msgTypes[68].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_motivation_v1_service_proto_rawDesc), len(file_api_motivation_v1_service_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   75,
+			NumMessages:   80,
 			NumExtensions: 1,
 			NumServices:   1,
 		},
