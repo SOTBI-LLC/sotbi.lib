@@ -1,0 +1,20 @@
+#!/bin/sh
+
+make CHECK_ONLY=1 lint </dev/null &
+lint_pid=$!
+make test-ci </dev/null &
+test_pid=$!
+
+trap 'kill "$lint_pid" "$test_pid" 2>/dev/null || :; exit 1' HUP INT TERM
+
+failed=0
+if ! wait "$lint_pid"; then
+    printf '%s\n' 'Проверка make lint завершилась с ошибкой.' >&2
+    failed=1
+fi
+if ! wait "$test_pid"; then
+    printf '%s\n' 'Проверка make test-ci завершилась с ошибкой.' >&2
+    failed=1
+fi
+
+exit "$failed"

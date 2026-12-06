@@ -1,4 +1,4 @@
-.PHONY: test
+.PHONY: test test-ci
 test: fullfmt
 	bash -c 'set -a; . .env; set +a; go test  ./... -v --race --tags=tests'
 
@@ -8,4 +8,4 @@ test-cov:  ## Запустить тесты с покрытием
 	rm coverage.txt
 
 test-ci:
-	go test --tags=tests -v --race -coverpkg=./pkg/...  ./... -json > test-results.json
+	bash -c 'set -a; if [ -f .env ]; then . ./.env; fi; set +a; exec go test --tags=tests -v --race -coverpkg=./pkg/... ./... -json' > test-results.json
