@@ -16,6 +16,7 @@ import (
 )
 
 type CostsRequestParams struct {
+	ActorID      uint64 `json:"-"`
 	Users        []uint64
 	Start        time.Time
 	End          time.Time

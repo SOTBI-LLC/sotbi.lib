@@ -5,6 +5,7 @@ import (
 
 	sq "github.com/n-r-w/squirrel"
 
+	"github.com/SOTBI-LLC/sotbi.lib/pkg/filtering"
 	"github.com/SOTBI-LLC/sotbi.lib/pkg/filtering/squirrel_fltering"
 	"github.com/SOTBI-LLC/sotbi.lib/pkg/utils"
 )
@@ -12,6 +13,30 @@ import (
 func BuildSubordinatesCostsSQL(
 	prm utils.CostsRequestParams,
 	filterModel string,
+) (querySQL string, queryArgs []any, err error) {
+	return buildSubordinatesCostsSQL(prm, filterModel, 0)
+}
+
+// BuildSubordinatesCostsSQLForActor применяет права инициатора к строкам и итогам.
+func BuildSubordinatesCostsSQLForActor(
+	prm utils.CostsRequestParams,
+	filterModel string,
+	actorID uint64,
+) (string, []any, error) {
+	if actorID == 0 {
+		return "", nil, fmt.Errorf("subordinates costs require an authenticated actor")
+	}
+	if err := filtering.ValidateFilterModel(filterModel); err != nil {
+		return "", nil, err
+	}
+
+	return buildSubordinatesCostsSQL(prm, filterModel, actorID)
+}
+
+func buildSubordinatesCostsSQL(
+	prm utils.CostsRequestParams,
+	filterModel string,
+	actorID uint64,
 ) (querySQL string, queryArgs []any, err error) {
 	periodStart := prm.Start.Format("2006-01-02")
 	periodEnd := prm.End.Format("2006-01-02")
@@ -62,6 +87,13 @@ func BuildSubordinatesCostsSQL(
 		OrderBy("date").
 		PlaceholderFormat(sq.Dollar)
 
+	if actorID != 0 {
+		query = query.Prefix(`WITH costs_real AS (
+			SELECT cr.* FROM public.costs_real cr
+			WHERE cr.debtor_id IN (SELECT debtor_id FROM public.cost_subjects_readable_by(?))
+		)`, actorID)
+	}
+
 	query = applySubordinatesCostsScope(query, prm, "cr")
 	query = applySubordinatesPeriodFilter(query, periodStart, periodEnd, "cr")
 	query = squirrel_fltering.CreateFilter(query, filterModel, "cr")
@@ -83,8 +115,7 @@ func buildSubordinatesPeriodTotals(periodStart, periodEnd string) sq.SelectBuild
 			sq.Expr("c2.date::date >= ?::date", periodStart),
 			sq.Expr("c2.date::date <= ?::date", periodEnd),
 		}).
-		GroupBy("c2.user_id").
-		PlaceholderFormat(sq.Dollar)
+		GroupBy("c2.user_id")
 }
 
 func applySubordinatesPeriodFilter(

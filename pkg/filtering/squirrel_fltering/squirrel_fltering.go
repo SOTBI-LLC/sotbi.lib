@@ -80,7 +80,7 @@ func CreateFilter(query sq.SelectBuilder, args ...string) sq.SelectBuilder {
 				nullExistInSet := false
 
 				for _, val := range filter.Values {
-					if *val == "" {
+					if val == nil || *val == "" {
 						nullExistInSet = true
 
 						break
@@ -175,7 +175,7 @@ func constructDateWhere(
 			query = query.Where(fmt.Sprintf("DATE(%s) between ? AND ?", field), start1, end1)
 		} else {
 			end2 := (*filters[1].DateTo)[0:10]
-			query = query.Where(fmt.Sprintf("DATE(%s) between ? AND ? %s DATE(%s) between ? AND ?", field, operator, field),
+			query = query.Where(fmt.Sprintf("(DATE(%s) between ? AND ? %s DATE(%s) between ? AND ?)", field, operator, field),
 				start1, end1, start2, end2)
 		}
 	} else {
@@ -266,7 +266,7 @@ func constructQuery(
 		query = query.Where(fmt.Sprintf(query0, field), params[0])
 	} else {
 		concatenatedQuery := fmt.Sprintf(query0, field) + " " + operator + " " + fmt.Sprintf(query1, field)
-		query = query.Where(concatenatedQuery, params[0], params[1])
+		query = query.Where("("+concatenatedQuery+")", params[0], params[1])
 	}
 
 	return query
