@@ -13,6 +13,7 @@ func ValidateQueryModels(params url.Values) error {
 	if err := ValidateFilterModel(params.Get("filterModel")); err != nil {
 		return err
 	}
+
 	return ValidateSortModel(params.Get("sortModel"))
 }
 
@@ -120,6 +121,7 @@ func validFilterValue(kind string, filter Filter) bool {
 			return false
 		}
 		_, ok := (*filter.Filter).(string)
+
 		return ok
 	case "number":
 		return *filter.Type != rangeFilter && filter.Filter != nil

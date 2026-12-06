@@ -72,6 +72,7 @@ func New(options ...testcontainers.CustomizeRequestOption) *Postgres {
 
 func (p *Postgres) Port(ctx context.Context, port nat.Port) (nat.Port, error) {
 	prt, err := p.postgres.MappedPort(ctx, port.Port())
+
 	return nat.Port(prt.Port()), err
 }
 

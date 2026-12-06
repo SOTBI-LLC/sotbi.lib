@@ -22,12 +22,13 @@ func BuildSubordinatesCostsSQLForActor(
 	prm utils.CostsRequestParams,
 	filterModel string,
 	actorID uint64,
-) (string, []any, error) {
+) (querySQL string, queryArgs []any, err error) {
 	if actorID == 0 {
 		return "", nil, fmt.Errorf("subordinates costs require an authenticated actor")
 	}
-	if err := filtering.ValidateFilterModel(filterModel); err != nil {
-		return "", nil, err
+
+	if validationErr := filtering.ValidateFilterModel(filterModel); validationErr != nil {
+		return "", nil, validationErr
 	}
 
 	return buildSubordinatesCostsSQL(prm, filterModel, actorID)
