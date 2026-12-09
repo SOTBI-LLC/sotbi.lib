@@ -1,8 +1,4 @@
-ifneq ($(CHECK_ONLY),1)
-LINT_FIX := --fix
-endif
-
 .PHONY: lint
 lint:
-	golangci-lint run $(LINT_FIX) --timeout 120s ./...
+	golangci-lint run $(if $(filter 1,$(CHECK_ONLY)),--fix=false,--fix) --timeout 120s ./...
 
